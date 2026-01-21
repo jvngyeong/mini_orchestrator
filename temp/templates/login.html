@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이준경의 Mini Orchestrator - Login</title>
+
+    <script>
+        const BASE_URL = "http://127.0.0.1:8000";
+        function login(){
+            const userID = document.getElementById("userID").value;
+            const userPW = document.getElementById("userPW").value;
+
+            fetch(`${BASE_URL}/login`,{
+                method : "POST",
+                headers : "Content-Type : applicaiton/json",
+                body : JSON.stringify({userName, password})
+            })
+            .then(resp => resp.json)
+            .then(data => {
+                if(data.success){
+                    alert("로그인 성공!");
+                    location.href = "index.html";
+                }
+                else {
+                    alert("로그인 실패ㅜㅜ");
+                }
+            })
+        }
+    </script>
+
+</head>
+<body>
+    <div>
+        <label>아이디</label>
+        <input id = "userID" type = "text"/>
+    </div>
+
+    <div>
+        <label>비밀번호</label>
+        <input type = "password" id = "userPW"/>
+    </div>
+
+    <div>
+        <button type = "button" onclick = "login()">로그인</button>
+        <button type = "button" onclick = "javascript:location.href='index.html'">메인 페이지로 이동</button>
+    </div>
+</body>
+</html>
